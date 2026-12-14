@@ -303,7 +303,8 @@ function loop(){
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll()})}},{passive:true});addEventListener('resize',onScroll);requestAnimationFrame(loop);
 
 /* ===================== custom cursor (desktop) ===================== */
-const fine=matchMedia('(pointer:fine)').matches;
+const CUSTOM_CURSOR=false; // true brings back the circle cursor on PCs
+const fine=CUSTOM_CURSOR&&matchMedia('(pointer:fine)').matches;
 if(fine){
  document.body.classList.toggle('has-cursor',!reduced);const c=$('#cursor'),d=$('#cursorDot');let mx=-100,my=-100,cx=-100,cy=-100;
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;d.style.transform=`translate(${mx}px,${my}px)`});
