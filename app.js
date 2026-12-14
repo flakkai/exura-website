@@ -94,7 +94,7 @@ document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'){if(
 function stockHtml(p){const s=stockOf(p);if(!s)return `<div class="stock">Sold out</div>`;const pct=Math.max(4,Math.round(s/p.edition*100));const low=s<=10;return `<div class="stock ${low?'low':''}"><span>${low?'Only '+s+' left':s+' of '+p.edition+' left'}</span><span class="stock-bar"><i style="width:${pct}%"></i></span></div>`}
 function productCard(p){const sold=!stockOf(p);return `<article class="product-card ${sold?'sold':''}" data-id="${p.id}" data-cursor="View">
  <div class="product-visual distort"><img class="main" src="${p.image}" ${srcset(p.image)} sizes="(max-width:800px) 50vw, 33vw" alt="${p.name}, ${p.type}" loading="lazy" decoding="async"><img class="alt" src="${p.alt}" ${srcset(p.alt)} sizes="(max-width:800px) 50vw, 33vw" alt="" loading="lazy" decoding="async">
- <span class="tag ${p.tag==='LIMITED'?'inv':''}">${sold?'ARCHIVE':p.tag}</span><span class="edition">EDITION OF ${p.edition}</span>
+ <span class="tag ${p.tag==='LIMITED'?'inv':''}">${sold?'ARCHIVE':p.tag}</span>
  <div class="card-actions"><button class="view" data-quick="${p.id}">Quick view</button>${sold?'':`<button class="solid add" data-add="${p.id}">Add to bag +</button>`}</div></div>
  <div class="product-meta"><span>${p.name}</span><span>${money(p.price)}</span></div>
  <div class="product-sub"><span>${p.type}</span><span class="sizes-mini">${Object.entries(p.sizes).map(([k,v])=>v?k:`<s>${k}</s>`).join(' ')}</span></div>${stockHtml(p)}</article>`}
@@ -194,7 +194,7 @@ function openQV(id){
  $('#qvThumbs').innerHTML=v.map((x,i)=>`<button role="tab" aria-selected="${!i}" data-v="${i}" aria-label="${x.label}"><img src="${x.src}" alt="" style="${x.style}"></button>`).join('')+`<button class="t3d" role="tab" aria-selected="false" data-three="1" aria-label="3D view">3D</button>`;
  $('#qvDots').innerHTML=v.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('');
  $('#qvCrumb').innerHTML=p.cat||p.type;
- $('#qvEyebrow').innerHTML=(p.tag?p.tag+' · ':'')+'Edition of '+p.edition;$('#qvName').innerHTML=p.name;$('#qvPrice').textContent=money(p.price);
+ $('#qvEyebrow').innerHTML=p.tag||'';$('#qvName').innerHTML=p.name;$('#qvPrice').textContent=money(p.price);
  $('#qvStock').innerHTML=stockHtml(p);$('#qvDesc').innerHTML=p.desc;$('#qvFabric').innerHTML=p.fabric.map(f=>`<li>${f}</li>`).join('');$('#qvFitTxt').innerHTML=p.fit;$('#qvFit').innerHTML=p.type;
  $('#qvSizes').innerHTML=Object.entries(p.sizes).map(([k,n])=>`<button role="radio" aria-checked="false" data-size="${k}" ${n?'':'disabled'} aria-label="Size ${k}${n?'':', sold out'}">${k}</button>`).join('');
  $('#qvSizeSel').textContent='';$('#qvSizeMsg').textContent=s?'':'This piece is sold out and kept in the archive.';
@@ -239,7 +239,7 @@ function showPage(id,mode){ // mode: 'push' | 'replace' | 'none'
  $$('.page').forEach(p=>p.classList.toggle('active',p.id===id));current=id;$$('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===id));window.scrollTo(0,0);
  if(mode!=='none'){const st={page:id};if(mode==='push'&&!(history.state&&history.state.overlay))history.pushState(st,'','#'+id);else history.replaceState(st,'','#'+id)}
  if(id==='checkout')renderCheckout();
- document.title=id==='home'?'EXURA — Culture Reinvented':'EXURA — '+({shop:'Shop',vision:'Our vision',limited:'Limited edition',checkout:'Checkout',terms:'Terms & privacy'}[id]||'');
+ document.title=id==='home'?'EXURA | Clothing Label from Colombo, Sri Lanka — Culture Reinvented':'EXURA — '+({shop:'Shop',vision:'Our vision',limited:'Limited edition',checkout:'Checkout',terms:'Terms & privacy'}[id]||'');
  setTimeout(()=>{observeReveals();onScroll()},50)}
 function navigate(id,scrollTo,mode='push'){
  closeAll(true);
