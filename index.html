@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://formsubmit.co; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808"><title>EXURA — Culture Reinvented</title>
 <meta name="description" content="EXURA. Culture reinvented. Independent clothing from Colombo. The revolution of less. Limited releases, never endlessly restocked.">
@@ -701,8 +701,8 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
  <div class="co-done" id="coDone" hidden>
   <div class="eyebrow">Order received</div>
   <h2 class="h2">THANK YOU.</h2>
-  <p>Your order number is <b id="doneNo"></b>. To confirm it, send it to us using one of the buttons below. We'll reply to confirm delivery<span id="doneCard">, and send your secure card payment link</span>.</p>
-  <div class="cta-row"><a class="btn" id="doneMail" href="#">Send order by email ↗</a><a class="btn outline" data-ig-dm href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Text us on Instagram ↗</a><button class="btn outline" id="doneCopy" type="button">Copy order details</button></div>
+  <p>Your order number is <b id="doneNo"></b>.</p><p id="doneStatus" role="status"></p><p id="doneManual" hidden>You can also send it by email or Instagram<span id="doneCard">, and we'll send your secure card payment link</span>.</p>
+  <div class="cta-row"><a class="btn outline" id="doneMail" href="#">Send order by email ↗</a><a class="btn outline" data-ig-dm href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Text us on Instagram ↗</a><button class="btn outline" id="doneCopy" type="button">Copy order details</button></div>
   <pre class="order-txt" id="doneTxt"></pre>
  </div>
 </section>
@@ -725,7 +725,7 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
   <p>Coupon codes are single-use per order, cannot be combined, have no cash value, and may be withdrawn at any time.</p>
   <h2>6. Privacy</h2>
   <p>This website does not use tracking cookies. Your bag, and your email and orders if you choose "Remember me", are stored only in your own browser on your device. You can clear them at any time below or in your browser settings.</p>
-  <p>If you tick the marketing box or join the EXURA list, we use your email only to send EXURA offers and release news. You can unsubscribe any time by replying "Unsubscribe" or emailing us. We do not sell your details.</p>
+  <p>Orders and sign-ups are delivered to our inbox through FormSubmit (formsubmit.co), an email forwarding service. If you tick the marketing box or join the EXURA list, we use your email only to send EXURA offers and release news. You can unsubscribe any time by replying "Unsubscribe" or emailing us. We do not sell your details.</p>
   <p><button class="btn outline" id="forgetMe" type="button">Forget my details on this device</button></p>
   <h2>7. Security</h2>
   <p>This website is served over HTTPS and limits which outside sources can run on the page. If you find a security problem, please tell us at <a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a>.</p>

@@ -11,6 +11,10 @@ const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRrbAyBES
 const INSTAGRAM_HANDLE = 'exura.lk';
 // ORDERS are sent to this email address.
 const ORDER_EMAIL = 'exuralk@gmail.com';
+// ORDERS AND SIGN-UPS are delivered to ORDER_EMAIL automatically through FormSubmit (formsubmit.co, free, no account).
+// The very first submission sends an "Activate" email to ORDER_EMAIL: click it once, and every order after that arrives.
+// Set to false to turn automatic delivery off (customers then send orders from their own email app).
+const AUTO_SEND = true;
 // COUPON CODES (upper case). type 'percent' takes value % off, type 'fixed' takes value LKR off. min = minimum subtotal in LKR.
 // Note: codes in this file can be read by anyone who views the page source.
 const COUPONS = {
@@ -309,8 +313,16 @@ $$('[data-sound]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation()
 
 /* ===================== newsletter + toast ===================== */
 function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-$('#newsletter').addEventListener('submit',e=>{e.preventDefault();toast('You’re on the list. Watch this space.');e.target.reset()});
-$('#footerNews').addEventListener('submit',e=>{e.preventDefault();toast('Thanks for joining EXURA.');e.target.reset()});
+/* send to the EXURA inbox */
+async function sendToInbox(subject,fields){if(!AUTO_SEND)return false;
+ try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(ORDER_EMAIL),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify(Object.assign({_subject:subject,_template:'box',_captcha:'false'},fields))});
+  if(!r.ok)return false;const j=await r.json().catch(()=>({}));return String(j.success)==='true'}catch(e){return false}}
+function signup(form,where){const em=form.querySelector('input[type=email]').value.trim();if(!/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(em)){toast('Enter a valid email address.');return}
+ sendToInbox('EXURA list sign-up',{email:em,source:where,consent:'Agreed to receive EXURA emails',date:new Date().toISOString()});
+ toast('You’re on the list. Watch this space.');form.reset()}
+$('#newsletter').addEventListener('submit',e=>{e.preventDefault();signup(e.target,'Limited edition page')});
+$('#footerNews').addEventListener('submit',e=>{e.preventDefault();signup(e.target,'Footer')});
 
 /* ===================== loading experience ===================== */
 let progress=0;const pctEl=$('#loadPercent'),fill=$('#loadFill');
@@ -377,6 +389,10 @@ $('#coForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;c
  $('#doneMail').href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent('EXURA order '+no)+'&body='+encodeURIComponent(txt);
  cart=[];coupon='';store('exura-coupon',null);saveCart();renderCart();
  $('#coWrap').hidden=true;$('#coDone').hidden=false;window.scrollTo(0,0);chime(520);
+ const st=$('#doneStatus');st.textContent='Sending your order to EXURA…';$('#doneManual').hidden=true;
+ sendToInbox('EXURA order '+no+(pay==='card'?' (card)':' (cash on delivery)'),{order_number:no,order:txt,name:clean(f.name.value),phone:clean(f.phone.value),email:em||'-',_replyto:em||undefined,total_lkr:t.total,payment:pay==='cod'?'Cash on delivery':'Card',marketing_consent:f.marketing.checked?'Yes':'No'})
+  .then(ok=>{if(ok){st.textContent='Your order has been sent to EXURA. We’ll contact you on '+clean(f.phone.value)+' to confirm delivery'+(pay==='card'?' and send your secure card payment link.':'.')}
+   else{st.textContent='We couldn’t send your order automatically. Please send it to us with one of the buttons below.';$('#doneManual').hidden=false}});
 });
 $('#doneCopy').onclick=async()=>{try{await navigator.clipboard.writeText(lastOrder||'');toast('Order details copied.')}catch(e){toast('Copy failed. Select the text below instead.')}};
 $('#forgetMe').onclick=()=>{KEYS.forEach(k=>store(k,null));cart=[];coupon='';renderCart();toast('Your details have been cleared from this device.')};
