@@ -11,6 +11,7 @@
 const RETURN_AFTER_MS = 2*60*1000;   // how long she stays away after vanishing
 const SPEED = 46;                     // walking speed, pixels per second
 const SIZE = 34;                      // body height in pixels
+const TRICK_EVERY_MS = 15000;         // a random animation every 15 seconds
 
 let enabled=true;try{enabled=localStorage.getItem('exura-mascot')!=='off'}catch(e){}
 
@@ -31,7 +32,7 @@ el.innerHTML=`<span class="m-body"><svg viewBox="0 0 40 56" width="${SIZE*40/56}
  `;
 document.body.appendChild(el);
 const say=document.createElement('div');say.className='m-say';say.setAttribute('aria-live','polite');document.body.appendChild(say);
-let x=60,y=0,edge='bottom',dir=1,state='walk',target=null,away=false,taps=0,lastT=0,nextClimb=performance.now()+12000,sayTimer=null,busyUntil=0;
+let nextTrick=performance.now()+TRICK_EVERY_MS;let x=60,y=0,edge='bottom',dir=1,state='walk',target=null,away=false,taps=0,lastT=0,nextClimb=performance.now()+12000,sayTimer=null,busyUntil=0;
 
 function vw(){return document.documentElement.clientWidth}
 function vh(){return innerHeight}
@@ -64,12 +65,10 @@ function step(t){
   if(!r||r.width<30||r.bottom<0||r.top>H||!target.isConnected){dropDown();}
   else{x+=d*dir;if(x>r.width-14||x<0){dir*=-1;x=clamp(x,0,r.width-14);if(Math.random()<.5){dropDown()}}}
  } else {
-  dir=1;
-  if(edge==='bottom'){x+=d;if(x>W-h){edge='right';y=H-h}
-   if(t>nextClimb)tryClimb(t)}
-  else if(edge==='right'){y-=d;if(y<h*.2){edge='top';x=W-h}}
-  else if(edge==='top'){x-=d;if(x<4){edge='left';y=4}}
-  else if(edge==='left'){y+=d;if(y>H-h*1.6){edge='bottom';x=4}}
+  // walks back and forth along the bottom of the screen only
+  edge='bottom';x+=d*dir;
+  if(x>W-h){x=W-h;dir=-1}else if(x<4){x=4;dir=1}
+  if(t>nextTrick){nextTrick=t+TRICK_EVERY_MS;IDLE[Math.floor(Math.random()*IDLE.length)]()}
  }
  place();requestAnimationFrame(step);
 }
@@ -96,9 +95,9 @@ const ACTIONS=[
  ()=>{dir*=-1;speak('other way!')},
  ()=>{act('wave',1200);speak(['culture reinvented.','the revolution of less.','have you seen release 001?','when it’s gone, it’s gone.'][Math.floor(Math.random()*4)],3000)},
  ()=>{act('sit',2200);speak('taking a break')},
- ()=>{tryClimb(performance.now())},
  ()=>vanish()
 ];
+const IDLE=ACTIONS.slice(0,9);
 function vanish(){act('poof',600);speak('bye!',600);setTimeout(()=>{away=true;say.classList.remove('on');setTimeout(comeBack,RETURN_AFTER_MS)},600)}
 function comeBack(){away=false;state='walk';edge='bottom';x=Math.max(20,vw()*.3);el.classList.add('armed');act('shoot',2600);speak('hi again',3200);setTimeout(()=>el.classList.remove('armed'),3600)}
 el.addEventListener('click',e=>{e.stopPropagation();if(away)return;taps++;
