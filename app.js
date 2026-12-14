@@ -185,29 +185,37 @@ function closeBag(){$('#drawer').classList.remove('show');$('#overlay').classLis
 $('#bagBtn').onclick=openBag;$('#closeDrawer').onclick=dismiss;$('#overlay').onclick=dismiss;
 $('#checkoutBtn').onclick=()=>navigate('checkout');
 
-/* ===================== quick view / product detail ===================== */
+/* ===================== product view ===================== */
 let qvP=null,qvView=0,qvSize=null;
 function views(p){return [{src:p.image,label:'Front',style:''},{src:p.alt,label:'Alternate angle',style:''},{src:p.image,label:'Fabric close-up',style:'transform:scale(2.4);transform-origin:50% 42%'},{src:p.alt,label:'Stitching detail',style:'transform:scale(3);transform-origin:30% 70%'}]}
 function openQV(id){
  const p=products.find(x=>x.id===id);if(!p)return;qvP=p;qvView=0;qvSize=null;const v=views(p);const s=stockOf(p);
- $('#qvViews').innerHTML=v.map((x,i)=>`<div class="qv-view ${i?'':'on'}"><img src="${x.src}" alt="${p.name} — ${x.label}" style="${x.style}"></div>`).join('');
- $('#qvThumbs').innerHTML=v.map((x,i)=>`<button class="${i?'':'on'}" data-v="${i}" aria-label="${x.label}"><img src="${x.src}" alt="" style="${x.style}"></button>`).join('');
- $('#qvEyebrow').innerHTML='Release 001 · '+p.type+' · Edition of '+p.edition;$('#qvName').innerHTML=p.name;$('#qvPrice').textContent=money(p.price);
- $('#qvStock').innerHTML=stockHtml(p);$('#qvDesc').innerHTML=p.desc;$('#qvFabric').innerHTML=p.fabric.map(f=>`<li>${f}</li>`).join('');$('#qvFitTxt').innerHTML=p.fit;$('#qvFit').innerHTML=p.cat+' fit';
- $('#qvSizes').innerHTML=Object.entries(p.sizes).map(([k,n])=>`<button data-size="${k}" ${n?'':'disabled'} aria-label="Size ${k}${n?'':', sold out'}">${k}</button>`).join('');
- $('#qvSizeMsg').textContent=s?'':'This piece is sold out and kept in the archive.';
+ $('#qvViews').innerHTML=v.map((x,i)=>`<div class="qv-view ${i?'':'on'}" role="tabpanel" aria-label="${x.label}"><img src="${x.src}" alt="${p.name} — ${x.label}" style="${x.style}" ${i?'loading="lazy"':''}></div>`).join('');
+ $('#qvThumbs').innerHTML=v.map((x,i)=>`<button role="tab" aria-selected="${!i}" data-v="${i}" aria-label="${x.label}"><img src="${x.src}" alt="" style="${x.style}"></button>`).join('')+`<button class="t3d" role="tab" aria-selected="false" data-three="1" aria-label="3D view">3D</button>`;
+ $('#qvDots').innerHTML=v.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+ $('#qvCrumb').innerHTML=p.cat||p.type;
+ $('#qvEyebrow').innerHTML=(p.tag?p.tag+' · ':'')+'Edition of '+p.edition;$('#qvName').innerHTML=p.name;$('#qvPrice').textContent=money(p.price);
+ $('#qvStock').innerHTML=stockHtml(p);$('#qvDesc').innerHTML=p.desc;$('#qvFabric').innerHTML=p.fabric.map(f=>`<li>${f}</li>`).join('');$('#qvFitTxt').innerHTML=p.fit;$('#qvFit').innerHTML=p.type;
+ $('#qvSizes').innerHTML=Object.entries(p.sizes).map(([k,n])=>`<button role="radio" aria-checked="false" data-size="${k}" ${n?'':'disabled'} aria-label="Size ${k}${n?'':', sold out'}">${k}</button>`).join('');
+ $('#qvSizeSel').textContent='';$('#qvSizeMsg').textContent=s?'':'This piece is sold out and kept in the archive.';
  const add=$('#qvAdd');add.disabled=!s;add.textContent=s?'Select a size':'Sold out';
- setView(0);$('#qvGallery').classList.remove('zoom');set3D(false);$('#qv').scrollTop=0;$('.qv-info').scrollTop=0;$('#qvGallery').style.opacity=1;if(!$('#qv').classList.contains('show'))overlayOpen('qv');$('#qv').classList.add('show');document.body.classList.add('locked');
+ mainEl().classList.toggle('zoom',false);set3D(false);$('#qvBody').scrollTop=0;$('.qv-info').scrollTop=0;$('#qvGallery').style.opacity=1;$('#qvGallery').style.visibility='';
+ if(!$('#qv').classList.contains('show'))overlayOpen('qv');$('#qv').classList.add('show');document.body.classList.add('locked');
+ requestAnimationFrame(()=>{$('#qvViews').scrollLeft=0});
 }
-function setView(i){const n=views(qvP).length;qvView=(i+n)%n;$$('#qvViews .qv-view').forEach((el,k)=>el.classList.toggle('on',k===qvView));$$('#qvThumbs button').forEach((el,k)=>el.classList.toggle('on',k===qvView));$('#qvLabel').textContent=pad(qvView+1)+' / '+pad(n)+' — '+views(qvP)[qvView].label}
-function closeQV(){$('#qv').classList.remove('show');document.body.classList.remove('locked')}
-$('#qvThumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){e.stopPropagation();setView(+b.dataset.v)}});
-$('#qvPrev').onclick=e=>{e.stopPropagation();setView(qvView-1)};$('#qvNext').onclick=e=>{e.stopPropagation();setView(qvView+1)};
-$('#qvGallery').addEventListener('click',e=>{if(e.target.closest('.qv-thumbs,.qv-arrows'))return;const g=$('#qvGallery');g.classList.toggle('zoom');if(!g.classList.contains('zoom'))$$('#qvViews img').forEach(im=>im.style.transformOrigin='')});
-$('#qvGallery').addEventListener('mousemove',e=>{const g=$('#qvGallery');if(!g.classList.contains('zoom'))return;const r=g.getBoundingClientRect();const im=$('#qvViews .qv-view.on img');im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
-$('#qvSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;qvSize=b.dataset.size;$$('#qvSizes button').forEach(x=>x.classList.toggle('on',x===b));const n=qvP.sizes[qvSize];$('#qvSizeMsg').textContent=n<=3?'Only '+n+' left in '+qvSize:n+' left in '+qvSize;$('#qvAdd').textContent='Add to bag — '+money(qvP.price)})
-$('#qvAdd').onclick=()=>{if(!qvSize){$('#qvSizeMsg').textContent='Please select a size first.';$('#qvSizes').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}addToBag(qvP.id,qvSize,$('#qvViews .qv-view.on img'))};
+function mainEl(){return $('.qv-main')}
+function setView(i,smooth=true){const n=views(qvP).length;qvView=(i+n)%n;if(on3d)set3D(false);mainEl().classList.toggle('zoom',false);
+ const t=$('#qvViews');t.scrollTo({left:qvView*t.clientWidth,behavior:smooth&&!reduced?'smooth':'auto'});markView()}
+function markView(){$$('#qvViews .qv-view').forEach((el,k)=>el.classList.toggle('on',k===qvView));$$('#qvThumbs [data-v]').forEach((el,k)=>el.setAttribute('aria-selected',k===qvView&&!on3d));$$('#qvDots i').forEach((el,k)=>el.classList.toggle('on',k===qvView))}
+$('#qvViews').addEventListener('scroll',()=>{const t=$('#qvViews');const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));if(i!==qvView){qvView=i;mainEl().classList.toggle('zoom',false);markView()}},{passive:true});
+function closeQV(){$('#qv').classList.toggle('show',false);document.body.classList.toggle('locked',false)}
+$('#qvThumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.three){set3D(true);return}setView(+b.dataset.v)});
+$('#qvViews').addEventListener('click',e=>{if(!e.target.closest('.qv-view'))return;const m=mainEl();m.classList.toggle('zoom');if(!m.classList.contains('zoom')){const im=$('#qvViews .qv-view.on img');if(im&&!views(qvP)[qvView].style)im.style.transformOrigin=''}});
+$('#qvViews').addEventListener('mousemove',e=>{if(!mainEl().classList.contains('zoom'))return;const r=mainEl().getBoundingClientRect();const im=$('#qvViews .qv-view.on img');if(im)im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
+$('#qvSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;qvSize=b.dataset.size;$$('#qvSizes button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('#qvSizeSel').textContent='— '+qvSize;const n=qvP.sizes[qvSize];$('#qvSizeMsg').textContent=n<=3?'Only '+n+' left in this size':'';$('#qvAdd').textContent='Add to bag — '+money(qvP.price)});
+$('#qvAdd').onclick=()=>{if(!qvSize){$('#qvSizeMsg').textContent='Please select a size.';if(!reduced)$('#qvSizes').animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:280});return}addToBag(qvP.id,qvSize,$('#qvViews .qv-view.on img'))};
 $('#qvClose').onclick=dismiss;
+$('#qv3dMobile').onclick=()=>set3D(!on3d);
 
 /* ===================== search ===================== */
 function openSearch(){closeMenu();overlayOpen('search');$('#search').classList.add('show');document.body.classList.add('locked');setTimeout(()=>$('#searchInput').focus(),300);runSearch()}
@@ -329,19 +337,18 @@ let progress=0;const pctEl=$('#loadPercent'),fill=$('#loadFill');
 function finishLoad(){const L=$('#loader');L.classList.add('done');if(soundOn)intro();setTimeout(()=>{L.classList.add('out');document.body.classList.add('ready');onScroll()},reduced?0:650);setTimeout(()=>L.remove(),reduced?50:1900)}
 const loaderTimer=setInterval(()=>{progress=Math.min(100,progress+6+Math.ceil(Math.random()*10));fill.style.width=progress+'%';pctEl.textContent=String(progress).padStart(3,'0');if(progress>=100){clearInterval(loaderTimer);setTimeout(finishLoad,300)}},reduced?10:90);
 
-/* ===================== product view: image stays fixed, then fades as you scroll ===================== */
-function qvFade(){const g=$('#qvGallery');const mobile=innerWidth<=800;const st=mobile?$('#qv').scrollTop:$('.qv-info').scrollTop;const h=mobile?g.offsetHeight:innerHeight;
- const o=mobile?1-clamp(st/(h*.85)):1-clamp(st/(h*.9))*.8;g.style.opacity=o.toFixed(3);g.style.visibility=o<.02?'hidden':''}
-$('#qv').addEventListener('scroll',qvFade,{passive:true});$('.qv-info').addEventListener('scroll',qvFade,{passive:true});
+/* ===================== product view on phones: image stays fixed, then fades as the details scroll over it ===================== */
+function qvFade(){const g=$('#qvGallery');if(innerWidth>800){g.style.opacity=1;g.style.visibility='';return}const st=$('#qvBody').scrollTop;const o=1-clamp(st/(g.offsetHeight*.85));g.style.opacity=o.toFixed(3);g.style.visibility=o<.02?'hidden':''}
+$('#qvBody').addEventListener('scroll',qvFade,{passive:true});
 
 /* ===================== 3D product view: drag to rotate, zoom in and out ===================== */
 let rotY=-18,rotX=6,zoom=1,on3d=false;
 function apply3D(){$('#spin').style.transform=`scale(${zoom}) rotateX(${rotX}deg) rotateY(${rotY}deg)`;$('#zVal').textContent=Math.round(zoom*100)+'%'}
-function set3D(v){on3d=v;$('#qv3d').hidden=!v;$('#qvGallery').classList.toggle('has3d',v);$('#qv3dBtn').setAttribute('aria-pressed',v);$('#qv3dBtn').textContent=v?'Close 3D':'3D view';
- if(v&&qvP){$('#face1').src=qvP.image;$('#face2').src=qvP.alt;$('#face1').alt=qvP.name+' front';$('#face2').alt=qvP.name+' back';rotY=-18;rotX=6;zoom=1;apply3D();if(!reduced)autoSpin()}}
+function set3D(v){on3d=v;$('#qv3d').hidden=!v;mainEl().classList.toggle('has3d',v);$('#qv3dMobile').textContent=v?'Photos':'3D view';
+ $$('#qvThumbs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.three?v:(!v&&+b.dataset.v===qvView)));
+ if(v&&qvP){mainEl().classList.toggle('zoom',false);$('#face1').src=qvP.image;$('#face2').src=qvP.alt;$('#face1').alt=qvP.name+' front';$('#face2').alt=qvP.name+' back';rotY=-18;rotX=6;zoom=1;apply3D();if(!reduced)autoSpin()}}
 function setZoom(z){zoom=clamp(z,.6,2.6);apply3D()}
 let spinRaf=null;function autoSpin(){let t0=null;const from=rotY;cancelAnimationFrame(spinRaf);const step=t=>{if(!on3d||dragging)return;t0=t0||t;const k=Math.min(1,(t-t0)/1400);rotY=from+ease(k)*360;apply3D();if(k<1)spinRaf=requestAnimationFrame(step)};spinRaf=requestAnimationFrame(step)}
-$('#qv3dBtn').addEventListener('click',e=>{e.stopPropagation();set3D(!on3d)});
 $('#qv3d').addEventListener('click',e=>e.stopPropagation());
 $('#zIn').onclick=()=>setZoom(zoom+.2);$('#zOut').onclick=()=>setZoom(zoom-.2);$('#zReset').onclick=()=>{rotY=-18;rotX=6;setZoom(1)};
 let dragging=false,px=0,py=0;const pts=new Map();let pinch0=0,zoom0=1;
