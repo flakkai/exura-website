@@ -642,6 +642,10 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
    Placeholder values (dates, stock, edition sizes, fabric details)
    should be replaced with real information before launch.
    ===================================================================== */
+// PRODUCTS & STOCK: paste the "Publish to web" CSV link of the EXURA products sheet here.
+// When it is set, the site loads products, prices and stock from the sheet on every visit.
+// If it is empty or the sheet can't be reached, the built-in list below is used instead.
+const SHEET_CSV_URL = '';
 const NEXT_RELEASE = {number:'002', name:'The Next Chapter', date:'2027-03-01T19:00:00+05:30'}; // Colombo time
 const RELEASES = [
  {no:'001', name:'The First Chapter', meta:'6 pieces · Numbered editions', date:'Now available', status:'live'},
@@ -655,7 +659,7 @@ const ANNOUNCEMENTS = [
 ];
 const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1100&q=85`;
 const IMG = {a:U('1521572163474-6864f9cf17ab'), b:U('1576566588028-4147f3842f27'), c:U('1503342217505-b0a15ec3261c'), d:U('1551488831-00ddcb6c6bd3'), e:U('1529139574466-a303027c1d8b'), f:U('1523398002811-999ca8dec234')};
-const products=[
+let products=[
  {id:1,name:'The Essential Tee',type:'Oversized / Black',cat:'Oversized',price:6500,image:IMG.a,alt:IMG.f,tag:'CORE ESSENTIAL',edition:150,sizes:{XS:3,S:8,M:11,L:6,XL:2},
   desc:'The foundation of the EXURA wardrobe. A heavyweight oversized tee with a dropped shoulder and a clean, unbranded front. Made to be worn every day and kept for years.',
   fabric:['Heavyweight cotton jersey','Dropped shoulder, boxy body','Ribbed crew neck with double-needle stitching','Numbered EXURA neck label'],fit:'Oversized fit. Take your usual size for a relaxed drop, or size down for a closer fit.'},
@@ -676,6 +680,27 @@ const products=[
   fabric:['Mid-weight cotton jersey','Relaxed fit','Double-needle hems','Numbered EXURA neck label'],fit:'Relaxed fit. True to size.'}
 ];
 
+/* ===================== products from Google Sheet ===================== */
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function productsFromCSV(text){
+ const rows=parseCSV(text).filter(r=>r.some(c=>c.trim()));const head=rows.shift().map(h=>h.trim().toLowerCase());
+ const SIZES=['xs','s','m','l','xl'];const num=v=>Math.max(0,parseInt(String(v).replace(/[^0-9-]/g,''))||0);
+ return rows.map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||'').trim());return o})
+  .filter(o=>o.name&&!/^(no|n|false|hide|hidden)$/i.test(o.show||'yes'))
+  .map((o,i)=>{const sizes={};SIZES.forEach(k=>{if(k in o&&o[k]!=='')sizes[k.toUpperCase()]=num(o[k])});
+   const image=esc(o.image),alt=esc(o.alt_image||o.image);
+   return {id:num(o.id)||i+1,name:esc(o.name),type:esc(o.type),cat:esc(o.category),price:num(o.price_lkr||o.price),image,alt,tag:esc((o.tag||'').toUpperCase()),
+    edition:num(o.edition)||Math.max(1,Object.values(sizes).reduce((a,b)=>a+b,0)),sizes,desc:esc(o.description),
+    fabric:(o.fabric||'').split('|').map(x=>esc(x.trim())).filter(Boolean),fit:esc(o.fit)}});
+}
+async function loadSheet(){
+ if(!SHEET_CSV_URL)return;
+ try{const res=await fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error(res.status);
+  const list=productsFromCSV(await res.text());if(!list.length)return;products=list;renderGrids();renderCart();if($('#search').classList.contains('show'))runSearch()}
+ catch(e){console.warn('EXURA: could not load products sheet, using built-in list.',e)}
+}
+
 /* ===================== helpers ===================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const money=n=>'LKR '+n.toLocaleString('en-US');
@@ -695,7 +720,7 @@ function productCard(p){const sold=!stockOf(p);return `<article class="product-c
 
 /* ===================== render grids ===================== */
 function renderGrids(){
- $('#featuredGrid').innerHTML=[products[0],products[3],products[2]].map(productCard).join('')+`<p class="asym-note rv-fade">Every piece in Release 001 is produced in a numbered edition. Stock shown is what remains. Nothing is restocked.</p>`;
+ $('#featuredGrid').innerHTML=(products.filter(p=>stockOf(p)).length>=3?products.filter(p=>stockOf(p)):products).slice(0,3).map(productCard).join('')+`<p class="asym-note rv-fade">Every piece in Release 001 is produced in a numbered edition. Stock shown is what remains. Nothing is restocked.</p>`;
  $('#limitedGrid').innerHTML=products.filter(p=>stockOf(p)).map(productCard).join('');
  $('#archiveGrid').innerHTML=products.filter(p=>!stockOf(p)).map(productCard).join('')||'<p class="eyebrow">Nothing in the archive yet.</p>';
  renderShop();
@@ -774,8 +799,8 @@ function openQV(id){
  const p=products.find(x=>x.id===id);if(!p)return;qvP=p;qvView=0;qvSize=null;const v=views(p);const s=stockOf(p);
  $('#qvViews').innerHTML=v.map((x,i)=>`<div class="qv-view ${i?'':'on'}"><img src="${x.src}" alt="${p.name} — ${x.label}" style="${x.style}"></div>`).join('');
  $('#qvThumbs').innerHTML=v.map((x,i)=>`<button class="${i?'':'on'}" data-v="${i}" aria-label="${x.label}"><img src="${x.src}" alt="" style="${x.style}"></button>`).join('');
- $('#qvEyebrow').textContent='Release 001 · '+p.type+' · Edition of '+p.edition;$('#qvName').textContent=p.name;$('#qvPrice').textContent=money(p.price);
- $('#qvStock').innerHTML=stockHtml(p);$('#qvDesc').textContent=p.desc;$('#qvFabric').innerHTML=p.fabric.map(f=>`<li>${f}</li>`).join('');$('#qvFitTxt').textContent=p.fit;$('#qvFit').textContent=p.cat+' fit';
+ $('#qvEyebrow').innerHTML='Release 001 · '+p.type+' · Edition of '+p.edition;$('#qvName').innerHTML=p.name;$('#qvPrice').textContent=money(p.price);
+ $('#qvStock').innerHTML=stockHtml(p);$('#qvDesc').innerHTML=p.desc;$('#qvFabric').innerHTML=p.fabric.map(f=>`<li>${f}</li>`).join('');$('#qvFitTxt').innerHTML=p.fit;$('#qvFit').innerHTML=p.cat+' fit';
  $('#qvSizes').innerHTML=Object.entries(p.sizes).map(([k,n])=>`<button data-size="${k}" ${n?'':'disabled'} aria-label="Size ${k}${n?'':', sold out'}">${k}</button>`).join('');
  $('#qvSizeMsg').textContent=s?'':'This piece is sold out and kept in the archive.';
  const add=$('#qvAdd');add.disabled=!s;add.textContent=s?'Select a size':'Sold out';
@@ -882,7 +907,7 @@ function intro(){chime(110,2.6,.07);setTimeout(()=>chime(165,2.2,.04),180);setTi
 $$('[data-sound]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();soundOn=!soundOn;$$('[data-sound]').forEach(x=>x.textContent='Sound: '+(soundOn?'on':'off'));if(soundOn)intro()}));
 
 /* ===================== newsletter + toast ===================== */
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 $('#newsletter').addEventListener('submit',e=>{e.preventDefault();toast('You’re on the list. Watch this space.');e.target.reset()});
 $('#footerNews').addEventListener('submit',e=>{e.preventDefault();toast('Thanks for joining EXURA.');e.target.reset()});
 
@@ -892,7 +917,7 @@ function finishLoad(){const L=$('#loader');L.classList.add('done');if(soundOn)in
 const loaderTimer=setInterval(()=>{progress=Math.min(100,progress+Math.ceil(Math.random()*9));fill.style.width=progress+'%';pctEl.textContent=String(progress).padStart(3,'0');if(progress>=100){clearInterval(loaderTimer);setTimeout(finishLoad,300)}},reduced?10:90);
 
 /* ===================== init ===================== */
-renderGrids();renderCart();
+renderGrids();renderCart();loadSheet();
 const start=location.hash.slice(1);if(['shop','vision','limited'].includes(start))showPage(start);else{if(start==='collection')setTimeout(()=>$('#collection').scrollIntoView(),100);$$('[data-nav]').forEach(a=>a.classList.remove('current'))}
 onScroll();
 </script>
