@@ -390,6 +390,36 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
 @media(max-width:480px){.product-visual{height:250px}.product-meta{font-size:12px;gap:8px}.product-sub{font-size:8px}.stock-bar{display:none}.search-result .ph{height:220px}.countdown b{font-size:13vw}.size-grid{grid-template-columns:repeat(5,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv,.rv-fade,.mask-img{clip-path:none;opacity:1;transform:none}.distort{transform:none}}
 
+
+/* ---------- Mascot ---------- */
+.mascot{position:fixed;left:0;top:0;z-index:61;width:24px;height:34px;padding:0;margin:0;border:0;background:none;color:#fff;mix-blend-mode:difference;cursor:pointer;transform-origin:50% 50%;will-change:transform;-webkit-tap-highlight-color:transparent}
+.mascot.m-hidden{visibility:hidden;pointer-events:none}
+.m-body{display:block;position:relative;width:100%;height:100%;transform-origin:50% 100%}
+.mascot svg{display:block;overflow:visible}.mascot svg *{fill:currentColor}
+.mascot .m-arm,.mascot .m-leg{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}
+.m-leg,.m-arm{transform-box:fill-box;transform-origin:50% 0}
+.mascot:not(.still) .m-leg-l{animation:mLeg .42s ease-in-out infinite alternate}.mascot:not(.still) .m-leg-r{animation:mLeg .42s ease-in-out infinite alternate-reverse}
+.mascot:not(.still) .m-arm-l{animation:mLeg .42s ease-in-out infinite alternate-reverse}
+@keyframes mLeg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.m-gun{opacity:0;transform-box:fill-box;transform-origin:0 50%}
+.armed .m-gun{opacity:1;transform:translate(-3px,-10px) rotate(-70deg)}.armed .m-arm-r{transform:rotate(-70deg)}
+.m-smoke{position:absolute;left:22px;top:-8px;width:20px;height:20px;pointer-events:none}
+.m-smoke i{position:absolute;left:0;bottom:0;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:0}
+.shoot .m-smoke i{animation:mSmoke 1.3s ease-out 2}.shoot .m-smoke i:nth-child(2){animation-delay:.2s}.shoot .m-smoke i:nth-child(3){animation-delay:.4s}
+@keyframes mSmoke{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(10px,-22px) scale(1.8)}}
+.shoot .m-body{animation:mRecoil .26s ease-out 3}@keyframes mRecoil{40%{transform:translateX(-3px) rotate(-6deg)}}
+.jump .m-body{animation:mJump .7s cubic-bezier(.3,1.6,.5,1)}@keyframes mJump{40%{transform:translateY(-26px)}}
+.hop .m-body{animation:mJump .45s ease-out}
+.spin .m-body{animation:mSpin .8s ease-in-out}@keyframes mSpin{to{transform:rotateY(720deg)}}
+.flip .m-body{animation:mFlip .9s ease-in-out}@keyframes mFlip{50%{transform:translateY(-30px) rotate(180deg)}to{transform:rotate(360deg)}}
+.dance .m-body{animation:mDance .4s ease-in-out 4 alternate}@keyframes mDance{from{transform:rotate(-12deg)}to{transform:rotate(12deg) translateY(-4px)}}
+.wave .m-arm-r{animation:mWave .35s ease-in-out 4 alternate!important}@keyframes mWave{from{transform:rotate(-150deg)}to{transform:rotate(-110deg)}}
+.shrink .m-body{animation:mShrink 1.2s ease-in-out}@keyframes mShrink{30%,70%{transform:scale(.45)}}
+.sit .m-body{animation:mSit 2.2s ease-in-out}@keyframes mSit{15%,85%{transform:scaleY(.72)}}
+.poof .m-body{animation:mPoof .6s ease-in forwards}@keyframes mPoof{to{transform:scale(0) rotate(90deg);opacity:0}}
+.m-say{position:fixed;left:0;top:0;z-index:62;background:#fff;color:#111;border:1px solid #111;font:10px/1.2 var(--mono);letter-spacing:.04em;padding:6px 8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.m-say.on{opacity:1}
+
 /* ---------- Product view (clean store layout) ---------- */
 .qv{position:fixed;inset:0;z-index:100;background:#f4f3ef;color:#111;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s var(--ease-out),transform .45s var(--ease-out),visibility 0s .45s}
 .qv.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease-out),transform .45s var(--ease-out)}
@@ -754,7 +784,7 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
 <footer class="footer">
  <div><a class="brand" href="#home" data-page="home">EXURA.</a><p>Culture reinvented. Independent clothing for a new point of view. The revolution of less.</p><form class="newsletter" id="footerNews"><input type="email" placeholder="JOIN THE EXURA LIST" required aria-label="Email address" autocomplete="email"><button type="submit">SUBSCRIBE ↗</button></form><p class="fine">By subscribing you agree to receive emails from EXURA. Unsubscribe any time. See <a href="#terms" data-page="terms" style="display:inline;margin:0;text-decoration:underline">privacy</a>.</p></div>
  <div><h4>Explore</h4><a href="#shop" data-page="shop">Shop</a><a href="#vision" data-page="vision">Our vision</a><a href="#limited" data-page="limited">Limited edition</a><a href="#search" data-open-search>Search</a></div>
- <div><h4>Contact</h4><a data-ig href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a data-ig-dm href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Text us on Instagram ↗</a><a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a><a href="#terms" data-page="terms">Terms &amp; privacy</a><button class="sound-toggle" data-motion>Motion: on</button><button class="sound-toggle" data-sound>Sound: off</button></div>
+ <div><h4>Contact</h4><a data-ig href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a data-ig-dm href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Text us on Instagram ↗</a><a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a><a href="#terms" data-page="terms">Terms &amp; privacy</a><button class="sound-toggle" data-motion>Motion: on</button><button class="sound-toggle" data-mascot>Mascot: on</button><button class="sound-toggle" data-sound>Sound: off</button></div>
  <div class="footer-word" aria-hidden="true"></div>
  <div class="copyright"><span>© 2026 EXURA — CULTURE REINVENTED</span><span>THE REVOLUTION OF LESS.</span><span>COLOMBO / WORLDWIDE</span></div>
 </footer>
@@ -807,5 +837,5 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js" defer></script>
+<script src="app.js" defer></script><script src="mascot.js" defer></script>
 </body></html>
