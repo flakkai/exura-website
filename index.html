@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808"><title>EXURA — Culture Reinvented</title>
 <meta name="description" content="EXURA. Culture reinvented. Independent clothing from Colombo. The revolution of less. Limited releases, never endlessly restocked.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=80"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ================================================================
@@ -100,7 +102,7 @@ body.menu-open .fm-links a:nth-child(2) span{transition-delay:.06s}body.menu-ope
 
 /* ---------- 02. Hero ---------- */
 .hero{height:100vh;min-height:620px;position:relative;overflow:hidden;background:#171717;display:flex;flex-direction:column;justify-content:center;padding:0 5vw}
-.hero-image{position:absolute;inset:-6% 0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 60%),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2200&q=85') center 38%/cover;filter:grayscale(1) contrast(1.12);transform:scale(1.12);animation:heroZoom 2.4s var(--ease-out) forwards;animation-play-state:paused}
+.hero-image{position:absolute;inset:-6% 0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 60%),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=80') center 38%/cover;filter:grayscale(1) contrast(1.12);transform:scale(1.12);animation:heroZoom 2.4s var(--ease-out) forwards;animation-play-state:paused}
 body.ready .hero-image{animation-play-state:running}
 @keyframes heroZoom{to{transform:scale(1.02)}}
 .hero-content{position:relative;z-index:2;max-width:820px;margin-top:-6vh}
@@ -158,8 +160,8 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
 .sig{height:520vh;position:relative;background:#080808}
 .sig-stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .sig-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.15)}
-.sig-img.one{background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=2000&q=85');clip-path:inset(32% 36% 32% 36%)}
-.sig-img.two{background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2000&q=85');clip-path:inset(100% 0 0 0)}
+.sig-img.one{background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1600&q=80');clip-path:inset(32% 36% 32% 36%)}
+.sig-img.two{background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=80');clip-path:inset(100% 0 0 0)}
 .sig-line{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.09em;line-height:.85;color:#fff;mix-blend-mode:difference;white-space:nowrap;will-change:transform,opacity;opacity:0}
 .sig-line.l0{top:24%;font-size:16vw}.sig-line.l1{top:46%;font-size:13vw}
 .sig-line.l2{top:26%;font-size:10.5vw}.sig-line.l3{top:46%;font-size:17vw}
@@ -199,8 +201,8 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
 
 /* ---------- Vision page ---------- */
 .vision-hero,.limited-hero{padding:130px 5vw 80px;min-height:92vh;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden}
-.vision-hero{background:linear-gradient(0deg,#080808,rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2000&q=85') center/cover}
-.limited-hero{background:linear-gradient(0deg,#080808 0%,rgba(0,0,0,.2) 80%),url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=2000&q=85') center 35%/cover}
+.vision-hero{background:linear-gradient(0deg,#080808,rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=80') center/cover}
+.limited-hero{background:linear-gradient(0deg,#080808 0%,rgba(0,0,0,.2) 80%),url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1600&q=80') center 35%/cover}
 .vision-hero::before,.limited-hero::before{content:'';position:absolute;inset:0;backdrop-filter:grayscale(1);-webkit-backdrop-filter:grayscale(1)}
 .vision-hero>*,.limited-hero>*{position:relative}
 .vision-hero h1,.limited-hero h1{font-size:clamp(4rem,12.5vw,12rem);line-height:.8;letter-spacing:-.1em;margin:25px 0;font-weight:800}
@@ -339,6 +341,71 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
  body:not(.has-cursor) .cursor,body:not(.has-cursor) .cursor-dot{display:none}
 }
 
+
+/* ---------- Checkout, coupons, terms, 3D, a11y ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}.light :focus-visible,.drawer :focus-visible,.search :focus-visible{outline-color:#111}
+.skip{position:absolute;left:-999px;top:10px;z-index:2000;background:#fff;color:#111;padding:10px 14px;font:11px var(--mono)}.skip:focus{left:10px}
+.fine{font-size:11px;color:#888;line-height:1.7;max-width:420px}.fine a{color:inherit}
+.coupon{display:flex;border:1px solid #bbb;margin-top:22px}.coupon input{flex:1;min-width:0;border:0;background:none;padding:13px 12px;font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;outline:0;color:#111}
+.coupon button{border:0;border-left:1px solid #bbb;background:#111;color:#fff;padding:0 18px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.coupon-msg{font:10px var(--mono);letter-spacing:.06em;margin:8px 0 0;min-height:14px;color:#555;text-transform:uppercase}
+.totals{margin:18px 0}.totals>div{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:#555}.totals .cart-total{margin:8px 0 0;padding-top:12px;border-top:1px solid #ccc;color:#111;font-weight:700;font-size:15px}
+.co-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:6vw;padding:60px 5vw 120px}
+.co-form fieldset{border:0;border-top:1px solid var(--line);margin:0 0 34px;padding:26px 0 0}
+.co-form legend{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#bbb;padding-right:12px}
+.co-form label{display:block;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#aaa;margin-bottom:18px}
+.co-form input:not([type=radio]):not([type=checkbox]),.co-form textarea{display:block;width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px solid #444;color:#fff;font:16px var(--sans);padding:10px 0;outline:0;border-radius:0}
+.co-form input:focus,.co-form textarea:focus{border-color:#fff}.co-form input[aria-invalid=true]{border-color:#ff6b6b}
+.co-form .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.opt{color:#666;text-transform:none;letter-spacing:0}
+.pay-opts{display:grid;gap:10px}.pay{display:flex!important;gap:14px;align-items:flex-start;border:1px solid #333;padding:18px;cursor:pointer;margin:0!important;transition:border-color .2s}
+.pay:has(input:checked){border-color:#fff;background:#111}.pay input,.check input{accent-color:#fff;width:18px;height:18px;margin:2px 0 0;flex:none}
+.pay b{display:block;font:600 15px var(--sans);color:#fff;text-transform:none;letter-spacing:-.01em}.pay small{display:block;margin-top:6px;font:13px/1.6 var(--sans);color:#999;text-transform:none;letter-spacing:0}
+.check{display:flex!important;gap:12px;align-items:flex-start;text-transform:none!important;font:14px/1.6 var(--sans)!important;color:#ccc!important;letter-spacing:0!important;cursor:pointer}
+.co-error{color:#ff8a8a;font:12px var(--mono);min-height:16px;margin-bottom:12px}
+.co-place{width:100%;text-align:center;padding:18px}
+.co-summary{background:#f4f3ef;color:#111;padding:30px;align-self:start;position:sticky;top:90px}
+.co-summary h2{margin:0 0 10px;font-size:28px;letter-spacing:-.06em}
+.co-line{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #ddd;font-size:13px}.co-line img{width:56px;height:70px;object-fit:cover;filter:grayscale(1)}.co-line div{flex:1}.co-line small{display:block;color:#666;margin-top:4px}
+.past{margin-top:26px;border-top:1px solid #ccc;padding-top:18px}.past h3{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#666;margin:0 0 10px}.past li{font-size:12px;color:#444;line-height:1.7}
+.co-done{padding:60px 5vw 140px;max-width:900px}.co-done p{color:#bbb;line-height:1.9;font-size:15px;max-width:620px}
+.order-txt{white-space:pre-wrap;background:#111;border:1px solid #333;padding:20px;font:12px/1.7 var(--mono);color:#ccc;margin-top:30px;max-width:620px}
+.terms{max-width:780px;padding:60px 5vw 140px}.terms h2{font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.05em;margin:48px 0 12px}.terms p{color:#bbb;line-height:1.9;font-size:15px}.terms a{color:#fff}.terms .lead{color:#ddd}
+.qv-3d-btn{position:absolute;right:24px;top:24px;z-index:4;background:#f4f3ef;color:#111;border:0;padding:11px 14px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.qv-3d-btn[aria-pressed=true]{background:#111;color:#fff;outline:1px solid #fff}
+.qv-3d{position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 50% 45%,#2a2a2a,#0b0b0b 70%);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+.qv-3d:active{cursor:grabbing}
+.stage3d{perspective:1400px;width:min(62%,440px);aspect-ratio:4/5}
+.spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#1b1b1b;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);pointer-events:none;user-select:none}
+.face.front{transform:translateZ(9px)}.face.back{transform:rotateY(180deg) translateZ(9px)}
+.edge{position:absolute;top:0;bottom:0;left:50%;width:18px;margin-left:-9px;background:#2a2a2a;transform:rotateY(90deg) translateZ(calc(min(62vw,440px)/2 * 0))}
+.z-ctrl{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;background:#f4f3ef;color:#111;padding:4px}
+.z-ctrl button{border:0;background:none;min-width:40px;height:40px;font:14px var(--mono)}.z-ctrl button:hover{background:#111;color:#fff}.z-ctrl span{font:11px var(--mono);min-width:48px;text-align:center}
+.hint3d{position:absolute;left:0;right:0;top:70px;text-align:center;font:10px var(--mono);letter-spacing:.1em;color:#aaa;text-transform:uppercase}
+.qv-gallery.has3d .qv-thumbs,.qv-gallery.has3d .qv-arrows{display:none}
+/* Motion off: calm mode */
+.calm *,.calm *::before,.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.calm .rv,.calm .rv-fade,.calm .mask-img{clip-path:none!important;opacity:1!important;transform:none!important}
+.calm .distort{transform:none!important}.calm .ticker span{animation:none}.calm .hero-image{transform:none!important}
+.calm .sig{height:auto}.calm .sig-stage{position:relative;height:auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:2vh;padding:14vh 0}
+.calm .sig-line{position:relative;top:auto!important;bottom:auto!important;opacity:1!important;transform:none!important;letter-spacing:-.09em}
+.calm .sig-line.l0,.calm .sig-line.l3{font-size:12vw}.calm .sig-line.l1,.calm .sig-line.l2{font-size:8vw}.calm .sig-line.l4{letter-spacing:.4em;margin-top:3vh}
+.calm .sig-img.one{clip-path:none!important;opacity:.4;transform:none!important}.calm .sig-img.two,.calm .sig-progress{display:none}
+.calm .hero-word span{transform:none!important}
+@media(max-width:800px){.co-wrap{grid-template-columns:1fr;padding:40px 6vw 90px}.co-summary{position:static;order:-1}.co-form .two{grid-template-columns:1fr}.qv-gallery{position:sticky;top:0;z-index:0}.qv-info{position:relative;z-index:1;background:#080808}.stage3d{width:70%}}
+
+
+/* contrast fixes (accessibility check) */
+.light .eyebrow,.countdown-band .eyebrow{color:#555}.chapter .ch-no,.pull cite,.release-row .m,.filter-right,.footer h4,.footer p,.copyright,.fine,.opt,.sig-progress,.release-note,.stock,.product-sub,.mini-stats div,.lt-copy p,.vision-copy p,.limited-panel p,.archive-intro p,.hint3d{color:#a3a3a3}
+.light .stock,.light .product-sub,.ann time,.countdown span,.chapter.light .ch-no,.light .fine{color:#555}.sizes-mini s{opacity:.6}
+.card-actions button.view{color:#111}.footer-word{color:#161616}
+
+.sizes-mini s{opacity:1}.split-img figcaption{color:#a3a3a3}.pillar b{color:#555}.manifesto-lines .ml.dim{color:#707070}.calm .statement .w{opacity:1}
+.footer-word{font-size:0!important}.footer-word::before{content:'EXURA.';font-size:27vw}
+@media(max-width:800px){.qv{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}.qv-gallery{position:sticky;top:0;height:58vh;min-height:0}.qv-info{overflow:visible}}
+
 /* ---------- Responsive ---------- */
 @media(max-width:1000px){.search-results{grid-template-columns:repeat(2,1fr)}.pillars{grid-template-columns:1fr 1fr}.pillar:nth-child(2){border-right:0}.pillar:nth-child(3){padding-left:0}.release-row{grid-template-columns:90px 1fr 120px}.release-row .m{display:none}}
 @media(max-width:800px){
@@ -373,6 +440,7 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- Custom cursor (desktop only) -->
 <div class="cursor" id="cursor"></div><div class="cursor-dot" id="cursorDot"></div>
@@ -414,7 +482,7 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
   <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=80" alt="">
   <div class="fm-caption" id="fmCaption">EXURA / Culture reinvented</div>
  </div>
- <div class="fm-meta"><span>Colombo / Worldwide</span><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="mailto:hello@exura.com">hello@exura.com</a></div>
+ <div class="fm-meta"><span>Colombo / Worldwide</span><a data-ig href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a data-ig-dm href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Text us on Instagram ↗</a><a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a></div>
 </div>
 
 <div class="search" id="search" aria-hidden="true">
@@ -425,7 +493,7 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
  <div class="search-results" id="searchResults"></div>
 </div>
 
-<main>
+<main id="main">
 <!-- ================= HOME ================= -->
 <section class="page active" id="home">
  <div class="hero" id="hero">
@@ -593,13 +661,85 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
   <div class="product-grid" id="archiveGrid"></div>
  </div>
 </section>
+
+<!-- ================= CHECKOUT ================= -->
+<section class="page" id="checkout" aria-labelledby="coTitle">
+ <div class="page-hero"><div class="eyebrow">EXURA / Checkout</div><h1 id="coTitle">CHECK<br>OUT.</h1></div>
+ <div class="co-wrap" id="coWrap">
+  <form class="co-form" id="coForm" novalidate>
+   <fieldset><legend>01 — Your details</legend>
+    <label>Full name<input name="name" required autocomplete="name" maxlength="80"></label>
+    <label>Phone number<input name="phone" required autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9+ ]{9,20}"></label>
+    <label>Email address <span class="opt">(for your order confirmation)</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+   </fieldset>
+   <fieldset><legend>02 — Delivery address</legend>
+    <label>Address<input name="address" required autocomplete="street-address" maxlength="160"></label>
+    <div class="two"><label>City<input name="city" required autocomplete="address-level2" maxlength="60"></label><label>Postal code <span class="opt">(optional)</span><input name="postal" autocomplete="postal-code" maxlength="10"></label></div>
+    <label>Notes for delivery <span class="opt">(optional)</span><textarea name="notes" rows="2" maxlength="300"></textarea></label>
+   </fieldset>
+   <fieldset><legend>03 — Payment</legend>
+    <div class="pay-opts" role="radiogroup">
+     <label class="pay"><input type="radio" name="pay" value="cod" checked><span><b>Cash on delivery</b><small>Pay in cash when your order arrives.</small></span></label>
+     <label class="pay"><input type="radio" name="pay" value="card"><span><b>Card payment</b><small>Visa or Mastercard. You'll receive a secure payment link to complete payment before dispatch.</small></span></label>
+    </div>
+   </fieldset>
+   <fieldset><legend>04 — Stay in touch <span class="opt">(optional)</span></legend>
+    <label class="check"><input type="checkbox" name="remember"><span>Remember my email and orders on this device, so I can see my past purchases next time.</span></label>
+    <label class="check"><input type="checkbox" name="marketing"><span>Send me personalised offers and release news by email. I can unsubscribe any time.</span></label>
+   </fieldset>
+   <p class="fine">By placing your order you agree to our <a href="#terms" data-page="terms">terms and privacy policy</a>.</p>
+   <div class="co-error" id="coError" role="alert"></div>
+   <button class="btn co-place" type="submit" id="coPlace">Place order ↗</button>
+  </form>
+  <aside class="co-summary" aria-label="Order summary">
+   <h2>Your order</h2>
+   <div id="coItems"></div>
+   <div class="totals"><div><span>Subtotal</span><span id="coSub"></span></div><div id="coDiscRow" hidden><span id="coDiscLabel"></span><span id="coDisc"></span></div><div><span>Delivery</span><span>Confirmed with your order</span></div><div class="cart-total"><span>Total</span><span id="coTotal"></span></div></div>
+   <div id="pastOrders"></div>
+  </aside>
+ </div>
+ <div class="co-done" id="coDone" hidden>
+  <div class="eyebrow">Order received</div>
+  <h2 class="h2">THANK YOU.</h2>
+  <p>Your order number is <b id="doneNo"></b>. To confirm it, send it to us using one of the buttons below. We'll reply to confirm delivery<span id="doneCard">, and send your secure card payment link</span>.</p>
+  <div class="cta-row"><a class="btn" id="doneMail" href="#">Send order by email ↗</a><a class="btn outline" data-ig-dm href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Text us on Instagram ↗</a><button class="btn outline" id="doneCopy" type="button">Copy order details</button></div>
+  <pre class="order-txt" id="doneTxt"></pre>
+ </div>
+</section>
+
+<!-- ================= TERMS ================= -->
+<section class="page" id="terms" aria-labelledby="tTitle">
+ <div class="page-hero"><div class="eyebrow">EXURA / Legal</div><h1 id="tTitle">TERMS &amp;<br>PRIVACY.</h1></div>
+ <div class="terms">
+  <p class="lead">Last updated 14 December 2026. These terms apply to exura.lk. Questions or requests: <a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a>.</p>
+  <h2>1. Our content</h2>
+  <p>The EXURA name, logo, designs and original text on this website belong to EXURA. Please don't copy or reuse them without written permission.</p>
+  <h2>2. Third-party content and takedown requests</h2>
+  <p>Some images and materials on this website come from third parties, such as royalty-free and copyright-free image libraries. We use them in good faith under their licences, and we credit or replace them where required.</p>
+  <p>If you own the rights to any content shown here and believe it is used without permission, email <a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a> with the subject "Takedown request". Include the page, a description of the content, and proof that you own it. We will review the request and remove or replace the content promptly.</p>
+  <h2>3. Limitation of liability</h2>
+  <p>To the fullest extent allowed by law, EXURA is not liable for content supplied by or taken from external parties, for links to other websites, or for loss arising from use of this website. Content is provided as is, and we may change it at any time without notice.</p>
+  <h2>4. Orders, prices and payment</h2>
+  <p>Prices are in Sri Lankan rupees (LKR). Releases are limited and are not restocked. An order is confirmed only when we reply to confirm it. You can pay by cash on delivery, or by card through a secure payment link we send you. We never ask for card details on this website or by email.</p>
+  <h2>5. Coupon codes</h2>
+  <p>Coupon codes are single-use per order, cannot be combined, have no cash value, and may be withdrawn at any time.</p>
+  <h2>6. Privacy</h2>
+  <p>This website does not use tracking cookies. Your bag, and your email and orders if you choose "Remember me", are stored only in your own browser on your device. You can clear them at any time below or in your browser settings.</p>
+  <p>If you tick the marketing box or join the EXURA list, we use your email only to send EXURA offers and release news. You can unsubscribe any time by replying "Unsubscribe" or emailing us. We do not sell your details.</p>
+  <p><button class="btn outline" id="forgetMe" type="button">Forget my details on this device</button></p>
+  <h2>7. Security</h2>
+  <p>This website is served over HTTPS and limits which outside sources can run on the page. If you find a security problem, please tell us at <a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a>.</p>
+  <h2>8. Contact</h2>
+  <p>Email <a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a>, or <a data-ig-dm href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">text us on Instagram</a>.</p>
+ </div>
+</section>
 </main>
 
 <footer class="footer">
- <div><a class="brand" href="#home" data-page="home">EXURA.</a><p>Culture reinvented. Independent clothing for a new point of view. The revolution of less.</p><form class="newsletter" id="footerNews"><input type="email" placeholder="JOIN THE EXURA LIST" required aria-label="Email address"><button type="submit">SUBSCRIBE ↗</button></form></div>
+ <div><a class="brand" href="#home" data-page="home">EXURA.</a><p>Culture reinvented. Independent clothing for a new point of view. The revolution of less.</p><form class="newsletter" id="footerNews"><input type="email" placeholder="JOIN THE EXURA LIST" required aria-label="Email address" autocomplete="email"><button type="submit">SUBSCRIBE ↗</button></form><p class="fine">By subscribing you agree to receive emails from EXURA. Unsubscribe any time. See <a href="#terms" data-page="terms" style="display:inline;margin:0;text-decoration:underline">privacy</a>.</p></div>
  <div><h4>Explore</h4><a href="#shop" data-page="shop">Shop</a><a href="#vision" data-page="vision">Our vision</a><a href="#limited" data-page="limited">Limited edition</a><a href="#search" data-open-search>Search</a></div>
- <div><h4>Follow the culture</h4><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="mailto:hello@exura.com">Contact ↗</a><a href="#limited" data-page="limited">Release updates</a><button class="sound-toggle" data-sound>Sound: off</button></div>
- <div class="footer-word" aria-hidden="true">EXURA.</div>
+ <div><h4>Contact</h4><a data-ig href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a data-ig-dm href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Text us on Instagram ↗</a><a href="mailto:exuralk@gmail.com">exuralk@gmail.com</a><a href="#terms" data-page="terms">Terms &amp; privacy</a><button class="sound-toggle" data-motion>Motion: on</button><button class="sound-toggle" data-sound>Sound: off</button></div>
+ <div class="footer-word" aria-hidden="true"></div>
  <div class="copyright"><span>© 2026 EXURA — CULTURE REINVENTED</span><span>THE REVOLUTION OF LESS.</span><span>COLOMBO / WORLDWIDE</span></div>
 </footer>
 
@@ -608,12 +748,16 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
 <aside class="drawer" id="drawer" aria-label="Shopping bag">
  <div class="drawer-head"><h3>YOUR BAG <span id="bagHeadingCount">(0)</span></h3><button class="close" id="closeDrawer">Close ✕</button></div>
  <div id="cartItems" style="flex:1"></div>
- <div id="cartFooter" hidden><div class="cart-total"><span>Subtotal</span><span id="cartTotal">LKR 0</span></div><button class="btn" id="checkoutBtn">Continue to checkout ↗</button><p class="ship-note">Shipping and payment options are calculated at checkout. Limited pieces are not held in your bag until you check out.</p></div>
+ <div id="cartFooter" hidden>
+  <form class="coupon" id="couponForm"><label for="couponInput" class="sr">Coupon code</label><input id="couponInput" placeholder="COUPON CODE" autocomplete="off" maxlength="24"><button type="submit">Apply</button></form>
+  <div class="coupon-msg" id="couponMsg" role="status"></div>
+  <div class="totals"><div><span>Subtotal</span><span id="cartSub">LKR 0</span></div><div id="discRow" hidden><span id="discLabel">Discount</span><span id="cartDisc">− LKR 0</span></div><div class="cart-total"><span>Total</span><span id="cartTotal">LKR 0</span></div></div>
+  <button class="btn" id="checkoutBtn">Continue to checkout ↗</button><p class="ship-note">Delivery is confirmed with your order. Limited pieces are not held in your bag until you check out.</p></div>
 </aside>
 
 <!-- Quick view / full product view -->
 <div class="qv" id="qv" role="dialog" aria-modal="true" aria-label="Product details">
- <div class="qv-gallery" id="qvGallery"><div class="qv-label" id="qvLabel"></div><div id="qvViews"></div><div class="qv-thumbs" id="qvThumbs"></div><div class="qv-arrows"><button id="qvPrev" aria-label="Previous view">←</button><button id="qvNext" aria-label="Next view">→</button></div></div>
+ <div class="qv-gallery" id="qvGallery"><div class="qv-label" id="qvLabel"></div><button class="qv-3d-btn" id="qv3dBtn" aria-pressed="false">3D view</button><div class="qv-3d" id="qv3d" hidden><div class="stage3d" id="stage3d"><div class="spin" id="spin"><div class="face front"><img id="face1" alt=""></div><div class="face back"><img id="face2" alt=""></div><div class="edge"></div></div></div><div class="z-ctrl"><button id="zOut" aria-label="Zoom out">−</button><span id="zVal">100%</span><button id="zIn" aria-label="Zoom in">+</button><button id="zReset" aria-label="Reset view">Reset</button></div><p class="hint3d">Drag to rotate · scroll, pinch or use + and − to zoom</p></div><div id="qvViews"></div><div class="qv-thumbs" id="qvThumbs"></div><div class="qv-arrows"><button id="qvPrev" aria-label="Previous view">←</button><button id="qvNext" aria-label="Next view">→</button></div></div>
  <div class="qv-info">
   <button class="close qv-close" id="qvClose">Close ✕</button>
   <div class="eyebrow" id="qvEyebrow"></div>
@@ -636,289 +780,5 @@ body.ready .hero h1 .ln span{transform:none}body.ready .hero h1 .ln:nth-child(2)
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-/* =====================================================================
-   EDIT HERE — release settings and products
-   Placeholder values (dates, stock, edition sizes, fabric details)
-   should be replaced with real information before launch.
-   ===================================================================== */
-// PRODUCTS & STOCK: paste the "Publish to web" CSV link of the EXURA products sheet here.
-// When it is set, the site loads products, prices and stock from the sheet on every visit.
-// If it is empty or the sheet can't be reached, the built-in list below is used instead.
-const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRrbAyBESdSnCnd94X_dVRPErHDDmIgsc_XLC4Z42JsngsL1NLZwlE9upGli6TFDk3My41xIj_Sz-5L/pub?output=csv';
-const NEXT_RELEASE = {number:'002', name:'The Next Chapter', date:'2027-03-01T19:00:00+05:30'}; // Colombo time
-const RELEASES = [
- {no:'001', name:'The First Chapter', meta:'6 pieces · Numbered editions', date:'Now available', status:'live'},
- {no:'002', name:'The Next Chapter', meta:'Pieces and quantities to be announced', date:'', status:'next'},
- {no:'003', name:'To be revealed', meta:'—', date:'—', status:'soon'}
-];
-const ANNOUNCEMENTS = [
- {when:'Release 002', title:'The next chapter is coming.', text:'Release 002 has been announced. Pieces, quantities and the exact release time will be shared here and with the EXURA list first.'},
- {when:'Release 001', title:'The first chapter is live.', text:'Our first release is now available in limited, numbered quantities. When a size is gone, it is gone.'},
- {when:'The archive', title:'Sold out, not forgotten.', text:'Sold-out pieces now stay visible in the archive, as part of the label’s history.'}
-];
-const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1100&q=85`;
-const IMG = {a:U('1521572163474-6864f9cf17ab'), b:U('1576566588028-4147f3842f27'), c:U('1503342217505-b0a15ec3261c'), d:U('1551488831-00ddcb6c6bd3'), e:U('1529139574466-a303027c1d8b'), f:U('1523398002811-999ca8dec234')};
-let products=[
- {id:1,name:'The Essential Tee',type:'Oversized / Black',cat:'Oversized',price:6500,image:IMG.a,alt:IMG.f,tag:'CORE ESSENTIAL',edition:150,sizes:{XS:3,S:8,M:11,L:6,XL:2},
-  desc:'The foundation of the EXURA wardrobe. A heavyweight oversized tee with a dropped shoulder and a clean, unbranded front. Made to be worn every day and kept for years.',
-  fabric:['Heavyweight cotton jersey','Dropped shoulder, boxy body','Ribbed crew neck with double-needle stitching','Numbered EXURA neck label'],fit:'Oversized fit. Take your usual size for a relaxed drop, or size down for a closer fit.'},
- {id:2,name:'The Essential Tee',type:'Oversized / White',cat:'Oversized',price:6500,image:IMG.b,alt:IMG.e,tag:'CORE ESSENTIAL',edition:150,sizes:{XS:0,S:4,M:7,L:5,XL:1},
-  desc:'The same considered silhouette in white. Nothing added, nothing missing. A blank canvas for the person wearing it.',
-  fabric:['Heavyweight cotton jersey','Dropped shoulder, boxy body','Ribbed crew neck with double-needle stitching','Numbered EXURA neck label'],fit:'Oversized fit. Take your usual size for a relaxed drop, or size down for a closer fit.'},
- {id:3,name:'Everyday Form',type:'Relaxed / Monochrome',cat:'Relaxed',price:7200,image:IMG.c,alt:IMG.a,tag:'LIMITED',edition:80,sizes:{XS:0,S:2,M:3,L:1,XL:0},
-  desc:'A relaxed monochrome piece with a softer drape and a longer line. Designed to sit between dressed up and dressed down.',
-  fabric:['Mid-weight cotton','Relaxed body with extended length','Clean side seams','Numbered EXURA neck label'],fit:'Relaxed fit. True to size.'},
- {id:4,name:'The EXURA Layer',type:'Essential / Black',cat:'Layers',price:8900,image:IMG.d,alt:IMG.c,tag:'RELEASE 001',edition:100,sizes:{XS:2,S:5,M:6,L:4,XL:3},
-  desc:'A black outer layer made to go over everything in the collection. Sharp lines, no unnecessary hardware.',
-  fabric:['Structured cotton blend','Minimal hardware','Tonal stitching throughout','Numbered EXURA neck label'],fit:'Regular fit with room to layer. True to size.'},
- {id:5,name:'Form Study',type:'Oversized / White',cat:'Oversized',price:6900,image:IMG.e,alt:IMG.b,tag:'LIMITED',edition:60,sizes:{XS:0,S:0,M:0,L:0,XL:0},
-  desc:'A study in proportion. An oversized white piece exploring volume and shape. Sold out, and kept in the archive as part of the first chapter.',
-  fabric:['Heavyweight cotton jersey','Exaggerated oversized body','Numbered EXURA neck label'],fit:'Oversized fit.'},
- {id:6,name:'The Daily Uniform',type:'Relaxed / Black',cat:'Relaxed',price:7500,image:IMG.f,alt:IMG.d,tag:'RELEASE 001',edition:120,sizes:{XS:1,S:6,M:9,L:7,XL:4},
-  desc:'The piece you reach for without thinking. Relaxed, black and quietly confident.',
-  fabric:['Mid-weight cotton jersey','Relaxed fit','Double-needle hems','Numbered EXURA neck label'],fit:'Relaxed fit. True to size.'}
-];
-
-/* ===================== products from Google Sheet ===================== */
-function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
-const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function productsFromCSV(text){
- const rows=parseCSV(text).filter(r=>r.some(c=>c.trim()));const head=rows.shift().map(h=>h.trim().toLowerCase());
- const SIZES=['xs','s','m','l','xl'];const num=v=>Math.max(0,parseInt(String(v).replace(/[^0-9-]/g,''))||0);
- return rows.map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||'').trim());return o})
-  .filter(o=>o.name&&!/^(no|n|false|hide|hidden)$/i.test(o.show||'yes'))
-  .map((o,i)=>{const sizes={};SIZES.forEach(k=>{if(k in o&&o[k]!=='')sizes[k.toUpperCase()]=num(o[k])});
-   const image=esc(o.image),alt=esc(o.alt_image||o.image);
-   return {id:num(o.id)||i+1,name:esc(o.name),type:esc(o.type),cat:esc(o.category),price:num(o.price_lkr||o.price),image,alt,tag:esc((o.tag||'').toUpperCase()),
-    edition:num(o.edition)||Math.max(1,Object.values(sizes).reduce((a,b)=>a+b,0)),sizes,desc:esc(o.description),
-    fabric:(o.fabric||'').split('|').map(x=>esc(x.trim())).filter(Boolean),fit:esc(o.fit)}});
-}
-async function loadSheet(){
- if(!SHEET_CSV_URL)return;
- try{const res=await fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error(res.status);
-  const list=productsFromCSV(await res.text());if(!list.length)return;products=list;renderGrids();renderCart();if($('#search').classList.contains('show'))runSearch()}
- catch(e){console.warn('EXURA: could not load products sheet, using built-in list.',e)}
-}
-
-/* ===================== helpers ===================== */
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const money=n=>'LKR '+n.toLocaleString('en-US');
-const stockOf=p=>Object.values(p.sizes).reduce((a,b)=>a+b,0);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const ease=t=>1-Math.pow(1-t,3);
-const pad=n=>String(n).padStart(2,'0');
-
-function stockHtml(p){const s=stockOf(p);if(!s)return `<div class="stock">Sold out</div>`;const pct=Math.max(4,Math.round(s/p.edition*100));const low=s<=10;return `<div class="stock ${low?'low':''}"><span>${low?'Only '+s+' left':s+' of '+p.edition+' left'}</span><span class="stock-bar"><i style="width:${pct}%"></i></span></div>`}
-function productCard(p){const sold=!stockOf(p);return `<article class="product-card ${sold?'sold':''}" data-id="${p.id}" data-cursor="View">
- <div class="product-visual distort"><img class="main" src="${p.image}" alt="${p.name}, ${p.type}" loading="lazy" onerror="this.style.opacity='.12'"><img class="alt" src="${p.alt}" alt="" loading="lazy" onerror="this.remove()">
- <span class="tag ${p.tag==='LIMITED'?'inv':''}">${sold?'ARCHIVE':p.tag}</span><span class="edition">EDITION OF ${p.edition}</span>
- <div class="card-actions"><button class="view" data-quick="${p.id}">Quick view</button>${sold?'':`<button class="solid add" data-add="${p.id}">Add to bag +</button>`}</div></div>
- <div class="product-meta"><span>${p.name}</span><span>${money(p.price)}</span></div>
- <div class="product-sub"><span>${p.type}</span><span class="sizes-mini">${Object.entries(p.sizes).map(([k,v])=>v?k:`<s>${k}</s>`).join(' ')}</span></div>${stockHtml(p)}</article>`}
-
-/* ===================== render grids ===================== */
-function renderGrids(){
- $('#featuredGrid').innerHTML=(products.filter(p=>stockOf(p)).length>=3?products.filter(p=>stockOf(p)):products).slice(0,3).map(productCard).join('')+`<p class="asym-note rv-fade">Every piece in Release 001 is produced in a numbered edition. Stock shown is what remains. Nothing is restocked.</p>`;
- $('#limitedGrid').innerHTML=products.filter(p=>stockOf(p)).map(productCard).join('');
- $('#archiveGrid').innerHTML=products.filter(p=>!stockOf(p)).map(productCard).join('')||'<p class="eyebrow">Nothing in the archive yet.</p>';
- renderShop();
- const left=products.reduce((a,p)=>a+stockOf(p),0), total=products.reduce((a,p)=>a+p.edition,0);
- $('#teaserLeft').textContent=left;$('#stockTotalTxt').textContent=left+' / '+total+' pieces';
- $('#stockTotalBar').style.width=Math.round(left/total*100)+'%';
- observeReveals();
-}
-let filter='all';
-function renderShop(){
- let list=products.filter(p=>filter==='all'||p.cat===filter||(filter==='limited'&&p.tag==='LIMITED')||(filter==='instock'&&stockOf(p)>0));
- const s=$('#sortSel').value;
- if(s==='low')list=[...list].sort((a,b)=>a.price-b.price);if(s==='high')list=[...list].sort((a,b)=>b.price-a.price);if(s==='stock')list=[...list].sort((a,b)=>(stockOf(a)||999)-(stockOf(b)||999));
- $('#shopGrid').innerHTML=list.length?list.map(productCard).join(''):'<div class="shop-empty">No pieces match this filter.</div>';
- $('#shopCount').textContent=list.length+(list.length===1?' piece':' pieces');
- $$('#shopGrid .product-card').forEach((c,i)=>{c.style.opacity=0;c.style.transform='translateY(30px)';setTimeout(()=>{c.style.opacity=1;c.style.transform='none'},60*i+20)});
-}
-$('#filterList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;$$('#filterList button').forEach(x=>x.classList.toggle('on',x===b));renderShop()});
-$('#sortSel').addEventListener('change',renderShop);
-
-/* releases + announcements */
-const relDate=new Date(NEXT_RELEASE.date);
-const fmtDate=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Colombo'}).toUpperCase();
-$('#releases').innerHTML=RELEASES.map(r=>`<div class="release-row"><div class="no">${r.no}</div><div><h3>${r.name}</h3></div><div class="m">${r.meta}</div><div class="m">${r.status==='next'?fmtDate(relDate):r.date}</div><div class="status ${r.status==='live'?'live':''}">${r.status==='live'?'Available now':r.status==='next'?'Announced':'Coming'}</div></div>`).join('');
-$('#announcements').innerHTML=ANNOUNCEMENTS.map(a=>`<div class="ann rv-fade"><time>${a.when}</time><div><h4>${a.title}</h4><p>${a.text}</p></div></div>`).join('');
-$('#cdDate').textContent='Release '+NEXT_RELEASE.number+' · '+fmtDate(relDate)+' · '+relDate.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Colombo'})+' Colombo';
-function tick(){let ms=relDate-Date.now();if(ms<=0){$('#cdTitle').innerHTML='RELEASE '+NEXT_RELEASE.number+'<br>IS LIVE.';ms=0}
- const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
- $('#cdD').textContent=pad(d);$('#cdH').textContent=pad(h);$('#cdM').textContent=pad(m);$('#cdS').textContent=pad(s);$('#teaserNext').textContent=ms?pad(d)+'D':'LIVE'}
-tick();setInterval(tick,1000);
-
-/* ===================== bag ===================== */
-let cart=[];
-try{cart=JSON.parse(localStorage.getItem('exura-bag')||'[]')}catch(e){cart=[]}
-function saveCart(){try{localStorage.setItem('exura-bag',JSON.stringify(cart))}catch(e){}}
-function addToBag(id,size,fromEl){
- const p=products.find(x=>x.id===id);if(!p||!stockOf(p))return;
- if(!size){size=Object.keys(p.sizes).find(k=>p.sizes[k]>0&&k==='M')||Object.keys(p.sizes).find(k=>p.sizes[k]>0)}
- const key=id+'-'+size;const ex=cart.find(x=>x.key===key);
- const inBag=ex?ex.qty:0;if(inBag>=p.sizes[size]){toast('No more '+size+' available in this release.');return}
- if(ex)ex.qty++;else cart.push({key,id,size,qty:1});
- saveCart();flyToBag(fromEl||p.image,p.image);renderCart();toast('Added to your bag — '+p.name+' / '+size);chime(660);
-}
-function flyToBag(el,src){
- const bag=$('#bagBtn').getBoundingClientRect();let r;
- if(el instanceof Element){r=el.getBoundingClientRect()}else{r={left:innerWidth/2-60,top:innerHeight/2-75,width:120,height:150}}
- if(reduced||!r.width){bump();return}
- const img=document.createElement('img');img.src=src;img.className='fly';
- Object.assign(img.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(img);
- const dx=bag.left+bag.width/2-(r.left+r.width/2),dy=bag.top+bag.height/2-(r.top+r.height/2);
- img.animate([{transform:'none',opacity:1,clipPath:'inset(0)'},{transform:`translate(${dx*.6}px,${dy*.6-60}px) scale(.35)`,opacity:1,offset:.6},{transform:`translate(${dx}px,${dy}px) scale(.04)`,opacity:.2}],{duration:900,easing:'cubic-bezier(.76,0,.24,1)'}).onfinish=()=>{img.remove();bump()};
-}
-function bump(){const b=$('#bagBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
-function renderCart(){
- cart=cart.filter(c=>products.find(p=>p.id===c.id));
- const count=cart.reduce((a,b)=>a+b.qty,0);$('#bagCount').textContent=count;$('#bagHeadingCount').textContent='('+count+')';
- const items=$('#cartItems');
- if(!count){items.innerHTML='<div class="empty">Your bag is currently empty.<br><br>Good things take intention.</div><button class="btn dark-outline" data-page="shop" style="width:100%">Explore the collection ↗</button>';$('#cartFooter').hidden=true;return}
- items.innerHTML=cart.map(c=>{const p=products.find(x=>x.id===c.id);return `<div class="cart-item"><img src="${p.image}" alt=""><div style="flex:1"><strong style="font-size:14px;letter-spacing:-.02em">${p.name}</strong><p>${p.type} · Size ${c.size}<br>${money(p.price*c.qty)}</p><span class="qty"><button data-dec="${c.key}" aria-label="Decrease">−</button><span>${c.qty}</span><button data-inc="${c.key}" aria-label="Increase">+</button></span><button class="link-btn" data-rm="${c.key}">REMOVE</button></div></div>`}).join('');
- $('#cartFooter').hidden=false;$('#cartTotal').textContent=money(cart.reduce((a,c)=>a+products.find(p=>p.id===c.id).price*c.qty,0));
-}
-$('#cartItems').addEventListener('click',e=>{const t=e.target;let c;
- if(t.dataset.rm){cart=cart.filter(x=>x.key!==t.dataset.rm)}
- else if(t.dataset.inc){c=cart.find(x=>x.key===t.dataset.inc);const p=products.find(x=>x.id===c.id);if(c.qty<p.sizes[c.size])c.qty++;else toast('That is all the stock left in '+c.size+'.')}
- else if(t.dataset.dec){c=cart.find(x=>x.key===t.dataset.dec);c.qty--;if(c.qty<1)cart=cart.filter(x=>x!==c)}else return;
- saveCart();renderCart()});
-function openBag(){closeMenu();$('#drawer').classList.add('show');$('#overlay').classList.add('show')}
-function closeBag(){$('#drawer').classList.remove('show');$('#overlay').classList.remove('show')}
-$('#bagBtn').onclick=openBag;$('#closeDrawer').onclick=closeBag;$('#overlay').onclick=closeBag;
-$('#checkoutBtn').onclick=()=>toast('Checkout can be connected to your payment provider.');
-
-/* ===================== quick view / product detail ===================== */
-let qvP=null,qvView=0,qvSize=null;
-function views(p){return [{src:p.image,label:'Front',style:''},{src:p.alt,label:'Alternate angle',style:''},{src:p.image,label:'Fabric close-up',style:'transform:scale(2.4);transform-origin:50% 42%'},{src:p.alt,label:'Stitching detail',style:'transform:scale(3);transform-origin:30% 70%'}]}
-function openQV(id){
- const p=products.find(x=>x.id===id);if(!p)return;qvP=p;qvView=0;qvSize=null;const v=views(p);const s=stockOf(p);
- $('#qvViews').innerHTML=v.map((x,i)=>`<div class="qv-view ${i?'':'on'}"><img src="${x.src}" alt="${p.name} — ${x.label}" style="${x.style}"></div>`).join('');
- $('#qvThumbs').innerHTML=v.map((x,i)=>`<button class="${i?'':'on'}" data-v="${i}" aria-label="${x.label}"><img src="${x.src}" alt="" style="${x.style}"></button>`).join('');
- $('#qvEyebrow').innerHTML='Release 001 · '+p.type+' · Edition of '+p.edition;$('#qvName').innerHTML=p.name;$('#qvPrice').textContent=money(p.price);
- $('#qvStock').innerHTML=stockHtml(p);$('#qvDesc').innerHTML=p.desc;$('#qvFabric').innerHTML=p.fabric.map(f=>`<li>${f}</li>`).join('');$('#qvFitTxt').innerHTML=p.fit;$('#qvFit').innerHTML=p.cat+' fit';
- $('#qvSizes').innerHTML=Object.entries(p.sizes).map(([k,n])=>`<button data-size="${k}" ${n?'':'disabled'} aria-label="Size ${k}${n?'':', sold out'}">${k}</button>`).join('');
- $('#qvSizeMsg').textContent=s?'':'This piece is sold out and kept in the archive.';
- const add=$('#qvAdd');add.disabled=!s;add.textContent=s?'Select a size':'Sold out';
- setView(0);$('#qvGallery').classList.remove('zoom');$('#qv').classList.add('show');document.body.classList.add('locked');
-}
-function setView(i){const n=views(qvP).length;qvView=(i+n)%n;$$('#qvViews .qv-view').forEach((el,k)=>el.classList.toggle('on',k===qvView));$$('#qvThumbs button').forEach((el,k)=>el.classList.toggle('on',k===qvView));$('#qvLabel').textContent=pad(qvView+1)+' / '+pad(n)+' — '+views(qvP)[qvView].label}
-function closeQV(){$('#qv').classList.remove('show');document.body.classList.remove('locked')}
-$('#qvThumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){e.stopPropagation();setView(+b.dataset.v)}});
-$('#qvPrev').onclick=e=>{e.stopPropagation();setView(qvView-1)};$('#qvNext').onclick=e=>{e.stopPropagation();setView(qvView+1)};
-$('#qvGallery').addEventListener('click',e=>{if(e.target.closest('.qv-thumbs,.qv-arrows'))return;const g=$('#qvGallery');g.classList.toggle('zoom');if(!g.classList.contains('zoom'))$$('#qvViews img').forEach(im=>im.style.transformOrigin='')});
-$('#qvGallery').addEventListener('mousemove',e=>{const g=$('#qvGallery');if(!g.classList.contains('zoom'))return;const r=g.getBoundingClientRect();const im=$('#qvViews .qv-view.on img');im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
-$('#qvSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;qvSize=b.dataset.size;$$('#qvSizes button').forEach(x=>x.classList.toggle('on',x===b));const n=qvP.sizes[qvSize];$('#qvSizeMsg').textContent=n<=3?'Only '+n+' left in '+qvSize:n+' left in '+qvSize;$('#qvAdd').textContent='Add to bag — '+money(qvP.price)})
-$('#qvAdd').onclick=()=>{if(!qvSize){$('#qvSizeMsg').textContent='Please select a size first.';$('#qvSizes').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}addToBag(qvP.id,qvSize,$('#qvViews .qv-view.on img'))};
-$('#qvClose').onclick=closeQV;
-
-/* ===================== search ===================== */
-function openSearch(){closeMenu();$('#search').classList.add('show');document.body.classList.add('locked');setTimeout(()=>$('#searchInput').focus(),300);runSearch()}
-function closeSearch(){$('#search').classList.remove('show');if(!$('#qv').classList.contains('show'))document.body.classList.remove('locked')}
-function runSearch(){const q=$('#searchInput').value.trim().toLowerCase();const list=q?products.filter(p=>(p.name+' '+p.type+' '+p.cat+' '+p.tag+' '+p.desc).toLowerCase().includes(q)):products;
- $('#searchResults').innerHTML=list.length?list.map(p=>`<div class="search-result" data-quick="${p.id}"><div class="ph"><img src="${p.image}" alt="${p.name}"></div><p><span>${p.name}</span><span>${money(p.price)}</span></p><div class="product-sub"><span>${p.type}</span><span>${stockOf(p)?stockOf(p)+' left':'Sold out'}</span></div></div>`).join(''):`<p class="search-empty">No pieces found for “${q.replace(/[<>&]/g,'')}”. Try “tee” or “black”.</p>`}
-$('#searchBtn').onclick=openSearch;$('#searchClose').onclick=closeSearch;$('#searchInput').addEventListener('input',runSearch);
-$$('.search-hint button').forEach(b=>b.onclick=()=>{$('#searchInput').value=b.dataset.q;runSearch()});
-
-/* ===================== full-screen menu ===================== */
-function toggleMenu(force){const open=force!==undefined?force:!document.body.classList.contains('menu-open');document.body.classList.toggle('menu-open',open);$('#menuLabel').textContent=open?'Close':'Menu';$('#menuToggle').setAttribute('aria-expanded',open);$('#fullmenu').setAttribute('aria-hidden',!open)}
-function closeMenu(){toggleMenu(false)}
-$('#menuToggle').onclick=()=>toggleMenu();
-const fmCaps=['EXURA / Culture reinvented','Shop / Release 001','Our vision / The philosophy of less','Limited edition / When it\'s gone, it\'s gone','Search / Find your piece'];
-$$('.fm-links a').forEach(a=>a.addEventListener('mouseenter',()=>{const i=+a.dataset.img;$$('#fmVisual img').forEach((im,k)=>im.classList.toggle('on',k===i));$('#fmCaption').textContent=fmCaps[i]}));
-
-/* ===================== navigation + page transitions ===================== */
-let current='home',busy=false;
-function showPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));current=id;$$('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===id));window.scrollTo(0,0);history.replaceState(null,'','#'+id);setTimeout(()=>{observeReveals();onScroll()},50)}
-function navigate(id,scrollTo){
- closeMenu();closeBag();closeSearch();closeQV();
- if(id===current){if(scrollTo)document.getElementById(scrollTo).scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});return}
- if(reduced||busy){showPage(id);return}
- busy=true;const w=$('#wipe');w.className='wipe';void w.offsetWidth;w.classList.add('cover');
- setTimeout(()=>{showPage(id);if(scrollTo)document.getElementById(scrollTo).scrollIntoView();w.classList.remove('cover');w.classList.add('leave');setTimeout(()=>{w.className='wipe';busy=false},650)},560);
-}
-document.addEventListener('click',e=>{
- const q=e.target.closest('[data-quick]');if(q){e.preventDefault();e.stopPropagation();closeSearch();openQV(+q.dataset.quick);return}
- const ad=e.target.closest('[data-add]');if(ad){e.stopPropagation();const card=ad.closest('.product-card');addToBag(+ad.dataset.add,null,card&&card.querySelector('.main'));return}
- const card=e.target.closest('.product-card');if(card){openQV(+card.dataset.id);return}
- const s=e.target.closest('[data-open-search]');if(s){e.preventDefault();openSearch();return}
- const pg=e.target.closest('[data-page]');if(pg){e.preventDefault();navigate(pg.dataset.page,pg.dataset.scroll)}
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeQV();closeSearch();closeBag();closeMenu()}if($('#qv').classList.contains('show')){if(e.key==='ArrowRight')setView(qvView+1);if(e.key==='ArrowLeft')setView(qvView-1)}});
-
-/* ===================== reveals ===================== */
-// clip-path masks hide elements from IntersectionObserver, so reveal by position instead
-let pending=[];
-function observeReveals(){pending=$$('.page.active .rv:not(.in), .page.active .rv-fade:not(.in), .page.active .mask-img:not(.in), .page.active .ml:not(.in)');checkReveals()}
-function checkReveals(){if(!pending.length)return;const lim=innerHeight*.92;pending=pending.filter(el=>{const r=el.getBoundingClientRect();if(r.top<lim&&r.bottom>0&&r.height>0){el.classList.add('in');return false}return true})}
-// statement: words light up as you scroll
-const st=$('#statement');st.innerHTML=st.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
-
-/* ===================== scroll-driven effects ===================== */
-let lastY=scrollY,skew=0;
-const heroLetters=$$('#heroWord span'),sigLines=$$('.sig-line');
-// [inStart,inEnd,outStart,outEnd,direction]
-const LINE_T=[[.02,.16,.38,.5,-1],[.08,.22,.4,.52,1],[.5,.64,2,2,-1],[.56,.72,2,2,1],[.78,.9,2,2,0]];
-function onScroll(){
- const y=scrollY;checkReveals();
- $('#topbar').classList.toggle('scrolled',y>30||current==='shop');
- if(current!=='home')return;
- // hero: parallax + EXURA lettering stretches and breaks apart
- const hh=innerHeight;if(y<hh*1.2){const t=y/hh;$('#heroImage').style.transform=`translateY(${y*.25}px) scale(1.02)`;heroLetters.forEach((l,i)=>{l.style.transform=`translate(${(i-2)*t*9}vw,${-t*(i%2?18:6)}vw) scaleY(${1+t*.9}) skewX(${(i-2)*t*-6}deg)`})}
- // signature typography
- const sig=$('#sig'),r=sig.getBoundingClientRect(),total=sig.offsetHeight-hh,p=clamp(-r.top/total);
- if(r.top<hh&&r.bottom>0){
-  const a=ease(clamp(p/.42)),inset1=(1-a);$('#sigOne').style.clipPath=`inset(${32*inset1}% ${36*inset1}% ${32*inset1}% ${36*inset1}%)`;
-  $('#sigOne').style.transform=`scale(${1.15-a*.15})`;
-  const b=ease(clamp((p-.46)/.34));$('#sigTwo').style.clipPath=`inset(${100-b*100}% 0 0 0)`;$('#sigTwo').style.transform=`scale(${1.2-b*.2})`;
-  sigLines.forEach((el,i)=>{const [s,e,os,oe,d]=LINE_T[i];const tin=ease(clamp((p-s)/(e-s))),tout=ease(clamp((p-os)/(oe-os)));
-   const x=d*(1-tin)*70-d*tout*60, sc=.5+.5*tin+tout*.6;el.style.opacity=tin*(1-tout);el.style.transform=`translateX(${x}vw) scale(${sc})`;el.style.letterSpacing=i===4?'':(-.09+ (1-tin)*.12)+'em'});
-  $('#sigBar').style.width=(p*100)+'%';$('#sigPct').textContent=pad(Math.round(p*99));
- }
- // statement words
- const sr=st.getBoundingClientRect();if(sr.top<hh&&sr.bottom>0){const words=st.children;const k=clamp((hh*.85-sr.top)/(sr.height+hh*.35));const n=Math.round(k*words.length);for(let i=0;i<words.length;i++)words[i].classList.toggle('on',i<n)}
-}
-function loop(){
- // scroll velocity -> subtle image distortion
- const y=scrollY,v=y-lastY;lastY=y;skew+=(clamp(v*.06,-4,4)-skew)*.12;
- if(!reduced)document.documentElement.style.setProperty('--skew',skew.toFixed(2)+'deg');
- requestAnimationFrame(loop);
-}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);requestAnimationFrame(loop);
-
-/* ===================== custom cursor (desktop) ===================== */
-if(matchMedia('(pointer:fine)').matches&&!reduced){
- document.body.classList.add('has-cursor');const c=$('#cursor'),d=$('#cursorDot');let mx=-100,my=-100,cx=-100,cy=-100;
- addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;d.style.transform=`translate(${mx}px,${my}px)`});
- (function follow(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(follow)})();
- document.addEventListener('mouseover',e=>{const lab=e.target.closest('[data-cursor="View"]');const btn=e.target.closest('a,button,select,input,[data-cursor]');
-  if(lab&&!e.target.closest('button')){c.className='cursor label';c.textContent='View'}else if(btn){c.className='cursor hover';c.textContent=''}else{c.className='cursor';c.textContent=''}});
- document.addEventListener('mouseleave',()=>{mx=my=-100});
-}
-
-/* ===================== sound (muted by default) ===================== */
-let soundOn=false,actx=null;
-function chime(freq=440,dur=.9,vol=.05){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(0,actx.currentTime);g.gain.linearRampToValueAtTime(vol,actx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+dur);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+dur)}catch(e){}}
-function intro(){chime(110,2.6,.07);setTimeout(()=>chime(165,2.2,.04),180);setTimeout(()=>chime(220,2,.03),380)}
-$$('[data-sound]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();soundOn=!soundOn;$$('[data-sound]').forEach(x=>x.textContent='Sound: '+(soundOn?'on':'off'));if(soundOn)intro()}));
-
-/* ===================== newsletter + toast ===================== */
-function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-$('#newsletter').addEventListener('submit',e=>{e.preventDefault();toast('You’re on the list. Watch this space.');e.target.reset()});
-$('#footerNews').addEventListener('submit',e=>{e.preventDefault();toast('Thanks for joining EXURA.');e.target.reset()});
-
-/* ===================== loading experience ===================== */
-let progress=0;const pctEl=$('#loadPercent'),fill=$('#loadFill');
-function finishLoad(){const L=$('#loader');L.classList.add('done');if(soundOn)intro();setTimeout(()=>{L.classList.add('out');document.body.classList.add('ready');onScroll()},reduced?0:650);setTimeout(()=>L.remove(),reduced?50:1900)}
-const loaderTimer=setInterval(()=>{progress=Math.min(100,progress+Math.ceil(Math.random()*9));fill.style.width=progress+'%';pctEl.textContent=String(progress).padStart(3,'0');if(progress>=100){clearInterval(loaderTimer);setTimeout(finishLoad,300)}},reduced?10:90);
-
-/* ===================== init ===================== */
-renderGrids();renderCart();loadSheet();
-const start=location.hash.slice(1);if(['shop','vision','limited'].includes(start))showPage(start);else{if(start==='collection')setTimeout(()=>$('#collection').scrollIntoView(),100);$$('[data-nav]').forEach(a=>a.classList.remove('current'))}
-onScroll();
-</script>
+<script src="app.js" defer></script>
 </body></html>
